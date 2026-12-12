@@ -1245,6 +1245,59 @@
       "sourceNotes": "<p>Catalogue summary links to the existing <a href=\"https://www.mikeye.com/exit/valuation\">canonical publication</a>. Original content, publication date, and URL are preserved. Catalogue inclusion does not constitute a new review of underlying financial assumptions.</p>",
       "evidenceType": "reference",
       "recommendation": "A free online calculator that gives business owners an indicative value range today and after common fixes."
+    },
+    {
+      "id": "lbo-model-sponsor-returns",
+      "cmsId": null,
+      "slug": "lbo-model-sponsor-returns",
+      "name": "LBO Model & Sponsor Returns",
+      "type": "Tool",
+      "topic": "financial-modeling",
+      "relatedTopics": [
+        "valuation",
+        "deal-structure",
+        "strategic-finance"
+      ],
+      "url": "https://www.mikeye.com/ma-resources/lbo-model-sponsor-returns",
+      "summary": "A free Excel LBO model: sources and uses, a five-year plan with three cases, debt schedule and credit tests, sponsor IRR and MOIC, the value bridge, sensitivities and the walk-away price at your hurdle.",
+      "decision": "At this price and this debt, does the equity earn the hurdle, can the business carry the debt in a bad year, and what is the most a financial buyer should pay?",
+      "version": "1.0",
+      "contentReviewedAt": "2026-12-12",
+      "status": "published",
+      "download": {
+        "url": "https://www.mikeye.com/resources/MikeYe-LBO-Model-v1.0.xlsx",
+        "filename": "MikeYe-LBO-Model-v1.0.xlsx",
+        "version": "1.0",
+        "bytes": 29552,
+        "sha256": "9e3eba3237117d8e1757d1bc799e5265705f41835db5d4fb83167e9c52bb5318",
+        "downloadVerified": true,
+        "verifiedAt": "2026-12-12",
+        "sheets": [
+          "Dashboard",
+          "Inputs",
+          "Sources & Uses",
+          "Operating model",
+          "Debt schedule",
+          "Returns",
+          "Sensitivities",
+          "Checks",
+          "Guide"
+        ]
+      },
+      "relatedResources": [
+        "capital-allocation-deal-affordability",
+        "loi-economics-risk-allocator",
+        "public-company-comps-workbench",
+        "synergy-value-bridge",
+        "workflow-diligence",
+        "ma-investment-committee-memo"
+      ],
+      "sourceNotes": null,
+      "evidenceType": "practical working tool",
+      "recommendation": "A free Excel LBO model: size the debt, test it in a downside case, see the sponsor IRR and MOIC, and set the walk-away price at your hurdle.",
+      "price": 0,
+      "signupRequired": false,
+      "audience": "Private equity deal teams, independent sponsors, search funds, corporate development teams and M&A advisors"
     }
   ],
   "transactionPath": {
