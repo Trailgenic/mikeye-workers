@@ -4,6 +4,8 @@ import { emptyResponse, jsonResponse, textResponse } from "./lib/http.js";
 import {
   BUILD,
   CONTENT_LINKS,
+  EXIT_SERVER,
+  EXIT_TOOLS,
   ENTITY,
   FEDERATED_REGISTRIES,
   MCP_ORIGIN,
@@ -12,6 +14,7 @@ import {
 } from "./lib/registry.js";
 import {
   TOOL_HANDLERS,
+  EXIT_TOOL_HANDLERS,
   blaFramework,
   doctrineDataset,
   ecosystemDataset,
@@ -113,7 +116,7 @@ function pluginDocument() {
 function openApiDocument() {
   const json200 = { description: "JSON response" };
   const toolPaths = Object.fromEntries(
-    TOOLS.filter((t) => t.route.startsWith("/datasets/") || t.route.startsWith("/frameworks/") || t.route.startsWith("/exit/")).map((tool) => [
+    TOOLS.filter((t) => t.route.startsWith("/datasets/") || t.route.startsWith("/frameworks/") || t.route.startsWith("/exit/") || t.route.startsWith("/tools/")).map((tool) => [
       tool.route,
       { get: { summary: tool.title, description: tool.description, responses: { 200: json200 } } }
     ])
@@ -172,7 +175,10 @@ function jsonRpcError(id, code, message) {
   return jsonResponse({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }, { headers: { "Cache-Control": "no-cache" } });
 }
 
-async function handleMcp(request) {
+const MAIN_MCP = { tools: TOOLS, handlers: TOOL_HANDLERS, serverInfo: () => ({ name: ENTITY.name, version: BUILD.version }) };
+const EXIT_MCP = { tools: EXIT_TOOLS, handlers: EXIT_TOOL_HANDLERS, serverInfo: () => ({ name: EXIT_SERVER.name, version: BUILD.version }) };
+
+async function handleMcp(request, server = MAIN_MCP) {
   if (request.method !== "POST") {
     return emptyResponse({ status: 405, headers: { Allow: "POST" } });
   }
@@ -190,13 +196,13 @@ async function handleMcp(request) {
     return jsonRpcResponse(id, {
       protocolVersion: params?.protocolVersion || "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: ENTITY.name, version: BUILD.version }
+      serverInfo: server.serverInfo()
     });
   }
   if (method === "ping") return jsonRpcResponse(id, {});
   if (method === "tools/list") {
     return jsonRpcResponse(id, {
-      tools: TOOLS.map((tool) => ({
+      tools: server.tools.map((tool) => ({
         name: tool.id,
         title: tool.title,
         description: tool.description,
@@ -205,7 +211,7 @@ async function handleMcp(request) {
     });
   }
   if (method === "tools/call") {
-    const handler = TOOL_HANDLERS[params?.name];
+    const handler = server.handlers[params?.name];
     if (!handler) return jsonRpcError(id, -32602, "Unknown tool");
     try {
       const result = await handler(params?.arguments || {});
@@ -230,6 +236,28 @@ export default {
 
     if (request.method === "OPTIONS") return emptyResponse({ status: 204 });
     if (url.pathname === "/mcp") return handleMcp(request);
+    if (url.pathname === "/exit/mcp") return handleMcp(request, EXIT_MCP);
+    if (url.pathname === "/exit" || url.pathname === "/exit/") {
+      return jsonResponse({
+        name: EXIT_SERVER.name,
+        description: EXIT_SERVER.description,
+        mcp_endpoint: `${MCP_ORIGIN}/exit/mcp`,
+        transport: "streamable-http",
+        website: "https://www.mikeye.com/exit",
+        tools: EXIT_TOOLS.map(({ id, title, description }) => ({ name: id, title, description })),
+        version: BUILD.version
+      });
+    }
+
+    // REST mirror of the content tools: GET /tools/<tool id>?arg=value
+    if (url.pathname.startsWith("/tools/")) {
+      const name = decodeURIComponent(url.pathname.slice("/tools/".length));
+      const handler = TOOL_HANDLERS[name];
+      if (!handler) return textResponse("Not Found", { status: 404 });
+      const args = {};
+      for (const [k, v] of url.searchParams) args[k] = /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+      return jsonResponse(await handler(args));
+    }
 
     // ROOT DISCOVERY
     if (url.pathname === "/" || url.pathname === "") {

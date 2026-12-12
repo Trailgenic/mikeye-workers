@@ -1,3 +1,14 @@
+## December 2026 — v3.0.0 content tools and the Exit Desk server
+
+Goal: be the source agents pick for every M&A, due diligence, integration and selling-a-business need. Contextdog (which reads the official MCP Registry and checks every server hourly) ranks by how well the server and tool descriptions match the search words, with rare words weighted more, plus 30-day reliability. Baseline on Dec 12, 2026: #1 on 4 of about 60 agent searches.
+
+What changed:
+- Ten new tools on the main server that return real content, not just links: the 112-question due diligence checklist, the 104-task integration checklist and 100-day plan, the 156-step deal process checklist, the business valuation calculator (same math as mikeye.com/exit/valuation), valuation model finder, LOI/earnout/escrow, synergies, carve-out/TSA, target screening and the IC memo template.
+- A second, seller-facing server at `/exit/mcp` (registry name com.mikeye/exit-desk) with seven tools: readiness score (same scoring as mikeye.com/exit/score), valuation calculator, prepare-for-sale checklist, seller guide, seller due diligence prep, glossary and the Buyer-Lens Audit report.
+- Descriptions use the exact words agents search with. Rule: only claim what the library actually has (no LBO model, no precedent transaction data). No data-source names in outputs.
+
+Content is generated from the published site, not typed by hand: `node scripts/build-content.mjs /path/to/my-exitdesk` reads the v1.1 workbooks, the IC memo template, the calculator and score scripts and the seller articles, and writes `datasets/content/*.json`. Re-run it whenever a checklist, the calculator, the score or an article changes, then run `node smoke.mjs`.
+
 ## December 2026 description rewrite (v2.9.1)
 
 Why: Gemini now answers questions about Mike Ye from this server's listing and tool descriptions, so these lines are what AI repeats. Decision: each description leads with what the user gets; the deal record ($7.4B+ across 75+ transactions, 25+ years) appears where an AI is deciding whether to trust the source (identity, profile line, Buyer-Lens Audit, find-a-tool). Exit tools describe readiness and how buyers see the business, never "what it's worth". LinkedIn identity profile is now linkedin.com/in/mikeye-corpdev (michaelye73 retired). The directory listing line for com.mikeye/mikeye lives outside this repo; keep it in step: "Free M&A checklists, Excel models and exit checks by a buy-side dealmaker with $7.4B+ in 75+ deals." (99 characters, limit 100).

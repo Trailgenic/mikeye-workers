@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mikeye/exit-desk",
+  "title": "Exit Desk: Sell My Business",
+  "description": "Sell my business: free exit readiness score, business valuation calculator and sale prep for owners.",
+  "version": "3.0.0",
+  "websiteUrl": "https://www.mikeye.com/exit",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.mikeye.com/exit/mcp"
+    }
+  ]
+}
