@@ -121,3 +121,7 @@ Adds the Capital Allocation & Deal Affordability Tool to Strategic finance, with
 ## Library release 2.7.0
 
 Adds the Public Company Comps Workbench to Industry comps, with a blank four-tab Excel template across 12 sectors, five EV multiples, peer review, quartiles, outlier flags and implied valuation ranges. No licensed company data is included. The inventory contains twenty resources and fourteen workbook downloads. All seven primary transaction-stage destinations remain unchanged.
+
+## Read-only tool hints (v3.2.1, Dec 12, 2026)
+
+Every tool on both servers (`/mcp` and `/exit/mcp`) now returns `annotations` in `tools/list`: read-only, not destructive, same answer for the same input, and no outside calls. AI apps such as Claude use these hints to run a tool without asking the user's permission first. The tools only read bundled library data, so the hints are true. If a future tool writes, sends or calls an outside service, it must not use `READ_ONLY_ANNOTATIONS` in `worker.js`. `smoke.mjs` checks the hints on both servers.

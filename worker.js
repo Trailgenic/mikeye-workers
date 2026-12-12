@@ -30,6 +30,13 @@ import {
 // Discovery documents
 // ---------------------------------------------------------------------------
 
+const READ_ONLY_ANNOTATIONS = Object.freeze({
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false
+});
+
 function toolInventory() {
   return TOOLS.map((tool) => ({
     id: tool.id,
@@ -206,7 +213,10 @@ async function handleMcp(request, server = MAIN_MCP) {
         name: tool.id,
         title: tool.title,
         description: tool.description,
-        inputSchema: tool.inputSchema
+        inputSchema: tool.inputSchema,
+        // Every tool only reads bundled library data: no writes, no outside calls.
+        // Telling AI apps this lets them run the tools without asking the user each time.
+        annotations: READ_ONLY_ANNOTATIONS
       }))
     });
   }
