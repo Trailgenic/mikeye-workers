@@ -36,7 +36,7 @@ check('BLA tiers 199/499', bla.delivery.paid_tiers[0].price_usd === 199 && bla.d
 
 const reg = await (await get('/.well-known/tool-registry.json')).json();
 check('registry v2.0', reg.registry_version === '2.0');
-check('registry 18 tools', reg.tools.length === 18, `got ${reg.tools.length}`);
+check('registry 19 tools', reg.tools.length === 19, `got ${reg.tools.length}`);
 check('registry transport', reg.discovery.mcp_transport.endpoint === 'https://mcp.mikeye.com/mcp');
 check('registry 7 affiliates', reg.entity.affiliated_entities.length === 7);
 check('registry sameAs uses Mike Ye identity profiles', reg.entity.sameAs.includes('https://www.linkedin.com/in/mikeye-corpdev/') && reg.entity.sameAs.includes('https://www.exmxc.ai/about-us/mike-ye'));
@@ -51,8 +51,8 @@ check('capabilities downstream graph uses affiliates', capabilities.authority_gr
 
 // Published M&A library and ontology
 const library = await (await get('/datasets/ma-library.json')).json();
-check('library contains 25 resources', library.resources.length === 25);
-check('library contains 19 verified downloads', library.resources.filter(r => r.download).length === 19);
+check('library contains 26 resources', library.resources.length === 26);
+check('library contains 20 verified downloads', library.resources.filter(r => r.download).length === 20);
 const publicComps = library.resources.find(r => r.id === 'public-company-comps-workbench');
 check('Public comps is the v1.2 template with no third-party data', publicComps?.status === 'published' && publicComps.download.version === '1.2' && publicComps.download.sha256 === '4d42f3b5e89bc4eebbfa891cc3f831795e20e19f5c9bb64ad772374d6e557759' && publicComps.download.companyCount === undefined && !JSON.stringify(library).includes('Capital IQ'));
 check('downloads have verified immutable URLs and hashes', library.resources.filter(r => r.download).every(r => r.download.downloadVerified && /^[a-f0-9]{64}$/.test(r.download.sha256) && (/^https:\/\/(my-exitdesk\.vercel\.app|www\.mikeye\.com)\/resources\/.+\.(xlsx|docx|md)$/.test(r.download.url) || /^https:\/\/raw\.githubusercontent\.com\/Trailgenic\/my-exitdesk\/[a-f0-9]{40}\/public\/resources\/[^/]+\.xlsx$/.test(r.download.url) || /^https:\/\/cdn\.prod\.website-files\.com\/[a-f0-9]{24}\/[a-f0-9]{24}_.+\.xlsx$/.test(r.download.url))));
@@ -116,7 +116,7 @@ const ping = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'ping' })).json()
 check('ping', !!ping.result);
 
 const list = await (await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' })).json();
-check('tools/list 18', list.result?.tools?.length === 18, `got ${list.result?.tools?.length}`);
+check('tools/list 19', list.result?.tools?.length === 19, `got ${list.result?.tools?.length}`);
 check('tools have inputSchema', list.result.tools.every(t => t.inputSchema?.type === 'object'));
 
 for (const [name, args] of [['my.origin.getIdentity', {}], ['my.strategy.getDoctrine', {}], ['my.frames.get', { category: 'timing' }], ['my.exit.getFramework', {}], ['my.exit.runDiagnostic', {}], ['my.dataset.get', { name: 'glossary' }]]) {
@@ -226,5 +226,9 @@ const lbo = await call('/mcp', 'my.valuation.models', { need: 'LBO model' });
 check('valuation models: LBO need returns the LBO model first', lbo?.models?.[0]?.id === 'lbo-model-sponsor-returns');
 const lboFind = await (await get('/library/find.json?need=leveraged%20buyout%20model')).json();
 check('findTool: leveraged buyout returns the LBO model', lboFind.results?.[0]?.id === 'lbo-model-sponsor-returns');
+const prec = await call('/mcp', 'my.valuation.precedentTransactions');
+check('precedent transactions tool returns method, 8 factors and downloads', prec?.steps?.length === 8 && prec.scoring_factors.length === 8 && Math.abs(prec.scoring_factors.reduce((a, f) => a + f.weight, 0) - 1) < 1e-9 && /Screen-v1\.0\.xlsx$/.test(prec.downloads.excel_screen));
+const precFind = await (await get('/library/find.json?need=precedent%20transactions')).json();
+check('findTool: precedent transactions returns the playbook', precFind.results?.[0]?.id === 'precedent-transactions-playbook');
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

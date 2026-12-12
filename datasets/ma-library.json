@@ -1298,6 +1298,67 @@
       "price": 0,
       "signupRequired": false,
       "audience": "Private equity deal teams, independent sponsors, search funds, corporate development teams and M&A advisors"
+    },
+    {
+      "id": "precedent-transactions-playbook",
+      "cmsId": null,
+      "slug": "precedent-transactions-playbook",
+      "name": "Choosing Precedent Transactions: A Buyer's Playbook",
+      "type": "Handbook",
+      "topic": "industry-comps",
+      "relatedTopics": [
+        "valuation",
+        "deal-structure",
+        "corporate-development"
+      ],
+      "url": "https://www.mikeye.com/ma-resources/precedent-transactions-playbook",
+      "summary": "A free playbook and Excel screen for choosing precedent transactions: write the valuation narrative first, justify every deal you keep or exclude, score comparability and turn the set into an implied value range.",
+      "decision": "Which past deals support the valuation story you are telling, and can you justify every one of them?",
+      "version": "1.0",
+      "contentReviewedAt": "2026-12-12",
+      "status": "published",
+      "download": {
+        "url": "https://www.mikeye.com/resources/MikeYe-Precedent-Transactions-Playbook-v1.0.docx",
+        "filename": "MikeYe-Precedent-Transactions-Playbook-v1.0.docx",
+        "version": "1.0",
+        "bytes": 17942,
+        "sha256": "377b12753cb640d57017910b592b6e792c9fe7d48d4c377702b6a47b3f77c440",
+        "downloadVerified": true,
+        "verifiedAt": "2026-12-12"
+      },
+      "companionDownloads": [
+        {
+          "url": "https://www.mikeye.com/resources/MikeYe-Precedent-Transaction-Screen-v1.0.xlsx",
+          "filename": "MikeYe-Precedent-Transaction-Screen-v1.0.xlsx",
+          "version": "1.0",
+          "bytes": 19649,
+          "sha256": "b5e82e25125512e567e476f12e4b85ec1c453f77a183b30ce6979c5022049ca4",
+          "sheets": [
+            "Dashboard",
+            "Setup",
+            "Screen",
+            "Guide"
+          ]
+        },
+        {
+          "url": "https://www.mikeye.com/resources/MikeYe-Precedent-Transactions-Playbook-v1.0.md",
+          "filename": "MikeYe-Precedent-Transactions-Playbook-v1.0.md",
+          "version": "1.0"
+        }
+      ],
+      "relatedResources": [
+        "public-company-comps-workbench",
+        "lbo-model-sponsor-returns",
+        "capital-allocation-deal-affordability",
+        "synergy-value-bridge",
+        "ma-investment-committee-memo"
+      ],
+      "sourceNotes": null,
+      "evidenceType": "practitioner playbook",
+      "recommendation": "A free playbook and Excel screen for choosing precedent transactions: the valuation narrative comes first, and every deal kept or excluded needs a written justification.",
+      "price": 0,
+      "signupRequired": false,
+      "audience": "Corporate development teams, private equity deal teams, investment bankers, M&A advisors and business owners"
     }
   ],
   "transactionPath": {
