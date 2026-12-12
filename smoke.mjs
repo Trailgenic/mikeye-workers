@@ -36,7 +36,7 @@ check('BLA tiers 199/499', bla.delivery.paid_tiers[0].price_usd === 199 && bla.d
 
 const reg = await (await get('/.well-known/tool-registry.json')).json();
 check('registry v2.0', reg.registry_version === '2.0');
-check('registry 8 tools', reg.tools.length === 8, `got ${reg.tools.length}`);
+check('registry 18 tools', reg.tools.length === 18, `got ${reg.tools.length}`);
 check('registry transport', reg.discovery.mcp_transport.endpoint === 'https://mcp.mikeye.com/mcp');
 check('registry 7 affiliates', reg.entity.affiliated_entities.length === 7);
 check('registry sameAs uses Mike Ye identity profiles', reg.entity.sameAs.includes('https://www.linkedin.com/in/mikeye-corpdev/') && reg.entity.sameAs.includes('https://www.exmxc.ai/about-us/mike-ye'));
@@ -116,7 +116,7 @@ const ping = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'ping' })).json()
 check('ping', !!ping.result);
 
 const list = await (await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' })).json();
-check('tools/list 8', list.result?.tools?.length === 8, `got ${list.result?.tools?.length}`);
+check('tools/list 18', list.result?.tools?.length === 18, `got ${list.result?.tools?.length}`);
 check('tools have inputSchema', list.result.tools.every(t => t.inputSchema?.type === 'object'));
 
 for (const [name, args] of [['my.origin.getIdentity', {}], ['my.strategy.getDoctrine', {}], ['my.frames.get', { category: 'timing' }], ['my.exit.getFramework', {}], ['my.exit.runDiagnostic', {}], ['my.dataset.get', { name: 'glossary' }]]) {
@@ -169,6 +169,58 @@ const ftList = await (await get('/library/find.json')).json();
 check('findTool with no need lists common needs', ftList.needs?.length >= 12);
 const ftComps = await (await get('/library/find.json?need=comparable%20company%20analysis%20template')).json();
 check('findTool: comps need returns the comps workbench', ftComps.results?.[0]?.id === 'public-company-comps-workbench');
+
+// v3.0 content tools
+const call = async (path, name, args = {}) => (await (await worker.fetch(new Request(base + path, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 50, method: 'tools/call', params: { name, arguments: args } }) }))).json()).result?.structuredContent;
+const ddAll = await call('/mcp', 'my.diligence.checklist', { limit: 160 });
+check('diligence checklist returns all 112 items', ddAll?.total_items === 112 && ddAll.items.length === 112);
+const ddQoe = await call('/mcp', 'my.diligence.checklist', { query: 'quality of earnings', limit: 5 });
+check('diligence keyword search finds earnings quality', ddQoe?.items?.some((i) => /earnings/i.test(i.topic)));
+const pmi = await call('/mcp', 'my.integration.checklist', { phase: 'Day 1', limit: 160 });
+check('integration checklist Day 1 filter', pmi?.total_items === 104 && pmi.matched_items === 17);
+const flowAll = await call('/mcp', 'my.deal.processChecklist', { limit: 160 });
+check('deal process checklist 156 steps, 13 gates', flowAll?.total_items === 156 && flowAll.decision_gates.length === 13);
+const val = await call('/mcp', 'my.valuation.businessCalculator', { industry: 'dental', annual_revenue: 2000000, annual_earnings: 400000, recurring_revenue_percent: 30, top_customer_percent: 8, owner_involvement: 'full-time', management: 'team' });
+check('valuation calculator matches site math', val?.today?.value_low === 1417500 && val.today.value_high === 1968750 && val.earnings_basis === 'EBITDA');
+const valList = await call('/mcp', 'my.valuation.businessCalculator', {});
+check('valuation calculator lists 26 industries', valList?.industries?.length === 26);
+const saas = await call('/mcp', 'my.valuation.models', { need: 'DCF for a SaaS company' });
+check('valuation models: SaaS need returns Salesforce first', saas?.models?.[0]?.id === 'salesforce-valuation-model');
+const merger = await call('/mcp', 'my.valuation.models', { need: 'merger model accretion dilution' });
+check('valuation models: merger need returns merger model first', merger?.models?.[0]?.id === 'spacex-tesla-merger-model');
+for (const n of ['my.deal.loiStructure', 'my.deal.synergies', 'my.deal.carveOut', 'my.deal.targetScreening']) {
+  const r = await call('/mcp', n);
+  check(`${n} returns tool and terms`, !!r?.tool?.download_url && r.key_terms.length > 0);
+}
+const ic = await call('/mcp', 'my.deal.icMemo');
+check('IC memo returns full template text', ic?.markdown?.startsWith('# M&A Investment Committee Memo Template'));
+const restDd = await (await get('/tools/my.diligence.checklist?query=working%20capital&limit=3')).json();
+check('REST mirror for content tools', restDd.returned_items === 3);
+
+// Exit Desk server
+const exitList = await (await worker.fetch(new Request(base + '/exit/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 60, method: 'tools/list' }) }))).json();
+check('exit server lists 7 tools', exitList.result?.tools?.length === 7);
+const exitInit = await (await worker.fetch(new Request(base + '/exit/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 61, method: 'initialize', params: {} }) }))).json();
+check('exit server identifies as Exit Desk', exitInit.result?.serverInfo?.name === 'Exit Desk');
+const qs = await call('/exit/mcp', 'exit.readinessScore');
+check('readiness score returns 8 questions when unanswered', qs?.questions?.length === 8);
+const sc = await call('/exit/mcp', 'exit.readinessScore', { answers: { q1: 'b', q2: 'b', q3: 'c', q4: 'b', q5: 'c', q6: 'b', q7: 'a', q8: 'b' } });
+check('readiness score matches site math', sc?.score === 58 && sc.band_label === 'Material issues to address' && sc.weakest_dimension === 'Founder Dependence');
+const lite = await call('/exit/mcp', 'exit.readinessScore', { answers: { q1: 'a', q2: 'a', q3: 'a', q4: 'a', q5: 'a', q6: 'a', q7: 'b', q8: 'a' } });
+check('readiness score top answers score 100 with Main Street tier', lite?.score === 100 && /\$199/.test(lite.next_step.report));
+const prep = await call('/exit/mcp', 'exit.prepareForSale');
+check('prepare for sale returns 5 dimensions, 30 items', prep?.dimensions?.length === 5 && prep.dimensions.reduce((n, d) => n + d.items.length, 0) === 30);
+const guide = await call('/exit/mcp', 'exit.sellerGuide', { question: 'when should I sell my business' });
+check('seller guide answers timing question first', /Right Time to Sell/.test(guide?.answers?.[0]?.title || ''));
+const dprep = await call('/exit/mcp', 'exit.diligencePrep');
+check('seller diligence prep focuses on seller workstreams', dprep?.items?.length > 20 && dprep.items.every((i) => dprep.focus_workstreams.includes(i.workstream)));
+const eg = await call('/exit/mcp', 'exit.glossary', { term: 'earnout' });
+check('exit glossary lookup', eg?.match_count >= 1);
+const ebr = await call('/exit/mcp', 'exit.buyerLensReport');
+check('exit report includes partner program', ebr?.partner_program?.url?.endsWith('/exit/partners'));
+const exitDisc = await (await get('/exit')).json();
+check('exit discovery document', exitDisc.mcp_endpoint === 'https://mcp.mikeye.com/exit/mcp' && exitDisc.tools.length === 7);
+check('no data-source names in content', !/BizBuySell|IBBA|Capital IQ/.test(JSON.stringify([val, valList, guide])));
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

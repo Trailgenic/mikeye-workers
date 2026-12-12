@@ -21,6 +21,8 @@ jobs:
       - name: Log in with mikeye.com DNS proof
         if: env.MCP_PRIVATE_KEY != ''
         run: ./mcp-publisher login dns --domain mikeye.com --private-key "$MCP_PRIVATE_KEY"
-      - name: Publish listing
+      - name: Publish listings
         if: env.MCP_PRIVATE_KEY != ''
-        run: ./mcp-publisher publish registry/server.json
+        run: |
+          ./mcp-publisher publish registry/server.json
+          ./mcp-publisher publish registry/exit-desk.server.json

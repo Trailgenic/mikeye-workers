@@ -1,0 +1,304 @@
+{
+ "name": "Exit Desk business valuation calculator inputs",
+ "version": "1.1",
+ "calculator_url": "https://www.mikeye.com/exit/valuation",
+ "tier_rule": "SDE multiple under $1M revenue; EBITDA multiple at $3M+; blended between $1M and $3M.",
+ "industries": {
+  "hvac-plumbing-electrical": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 6
+   },
+   "name": "HVAC / Plumbing / Electrical",
+   "notes": "High demand from PE roll-ups. Recurring service contracts add significant premium."
+  },
+  "landscaping": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5
+   },
+   "name": "Landscaping / Lawn Care",
+   "notes": "Commercial contracts price 30-50% higher than residential."
+  },
+  "roofing": {
+   "sde": {
+    "low": 2.3,
+    "high": 3.3
+   },
+   "ebitda": {
+    "low": 3.8,
+    "high": 5.5
+   },
+   "name": "Roofing / General Contracting"
+  },
+  "cleaning": {
+   "sde": {
+    "low": 1.8,
+    "high": 2.8
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 4.5
+   },
+   "name": "Cleaning / Janitorial"
+  },
+  "auto-repair": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 4.5
+   },
+   "name": "Auto Repair / Service"
+  },
+  "dental": {
+   "sde": {
+    "low": 3.5,
+    "high": 4.5
+   },
+   "ebitda": {
+    "low": 5.5,
+    "high": 8
+   },
+   "name": "Dental Practice",
+   "notes": "DSO consolidation drives premium multiples. Multi-location commands 6-8x EBITDA."
+  },
+  "veterinary": {
+   "sde": {
+    "low": 3.5,
+    "high": 5
+   },
+   "ebitda": {
+    "low": 6,
+    "high": 9
+   },
+   "name": "Veterinary Practice",
+   "notes": "Heavy PE consolidation. Premium multiples for multi-doctor practices."
+  },
+  "medical-practice": {
+   "sde": {
+    "low": 2.5,
+    "high": 4
+   },
+   "ebitda": {
+    "low": 4.5,
+    "high": 7
+   },
+   "name": "Medical Practice"
+  },
+  "physical-therapy": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4.5,
+    "high": 6.5
+   },
+   "name": "Physical Therapy / Wellness"
+  },
+  "med-spa": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 6
+   },
+   "name": "Med Spa / Aesthetics"
+  },
+  "accounting": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 6
+   },
+   "name": "Accounting / CPA Firm",
+   "notes": "Small firms are often quoted at about 1.0-1.3x annual revenue, with part of the price tied to client retention after the sale."
+  },
+  "law-firm": {
+   "sde": {
+    "low": 1.5,
+    "high": 2.5
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 5
+   },
+   "name": "Law Firm"
+  },
+  "consulting": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5.5
+   },
+   "name": "Consulting Firm",
+   "notes": "People-and-relationships sale. Key person risk drives heavy adjustments."
+  },
+  "marketing-agency": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 6
+   },
+   "name": "Marketing / Creative Agency"
+  },
+  "staffing": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5
+   },
+   "name": "Staffing / Recruiting"
+  },
+  "restaurant": {
+   "sde": {
+    "low": 1.8,
+    "high": 2.8
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 4.5
+   },
+   "name": "Restaurant",
+   "notes": "Lease terms and location heavily affect multiples."
+  },
+  "cafe-coffee": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5
+   },
+   "name": "Café / Coffee Shop"
+  },
+  "specialty-retail": {
+   "sde": {
+    "low": 1.8,
+    "high": 2.8
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 4.5
+   },
+   "name": "Specialty Retail"
+  },
+  "ecommerce": {
+   "sde": {
+    "low": 2.5,
+    "high": 4
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 7
+   },
+   "name": "E-commerce / DTC"
+  },
+  "salon-spa": {
+   "sde": {
+    "low": 1.5,
+    "high": 2.5
+   },
+   "ebitda": {
+    "low": 2.5,
+    "high": 4
+   },
+   "name": "Salon / Spa"
+  },
+  "fitness": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5
+   },
+   "name": "Fitness / Gym"
+  },
+  "manufacturing": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 6.5
+   },
+   "name": "Manufacturing",
+   "notes": "Working capital and equipment value affect price beyond multiple."
+  },
+  "distribution": {
+   "sde": {
+    "low": 2.5,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 4,
+    "high": 5.5
+   },
+   "name": "Distribution / Wholesale"
+  },
+  "technology-saas": {
+   "sde": {
+    "low": 3,
+    "high": 5
+   },
+   "ebitda": {
+    "low": 5,
+    "high": 10
+   },
+   "name": "Technology / SaaS",
+   "notes": "Recurring revenue businesses often valued on revenue multiples (2-6x ARR)."
+  },
+  "digital-media": {
+   "sde": {
+    "low": 2,
+    "high": 3.5
+   },
+   "ebitda": {
+    "low": 3,
+    "high": 5
+   },
+   "name": "Digital Media / Publishing",
+   "notes": "Traffic concentration and ad-revenue dependence are primary risk factors."
+  },
+  "other-service": {
+   "sde": {
+    "low": 2,
+    "high": 3
+   },
+   "ebitda": {
+    "low": 3.5,
+    "high": 5
+   },
+   "name": "Other Service Business"
+  }
+ }
+}

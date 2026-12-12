@@ -1,0 +1,72 @@
+{
+ "name": "Exit Readiness Checklist for Small Business Owners",
+ "url": "https://www.mikeye.com/exit/articles/exit-readiness-checklist",
+ "how_to_use": "Mark which items you can check today. The unchecked items are the pre-market action plan. Founder dependence and revenue quality move price most; financial clarity and documentation decide how fast and clean diligence runs.",
+ "dimensions": [
+  {
+   "dimension": "Revenue Quality",
+   "items": [
+    "At least 50% of revenue comes from recurring contracts or documented repeat arrangements",
+    "No single customer exceeds 20% of annual revenue",
+    "Top five customers have been with the business for three or more years",
+    "Revenue is categorized by type (recurring, project, transactional) in financial reporting",
+    "Customer churn rate is tracked and below 15% annually",
+    "New business acquisition does not depend exclusively on the founder's personal outreach"
+   ],
+   "timeline": "12–24 months",
+   "valuation_impact": "high"
+  },
+  {
+   "dimension": "Founder Dependence",
+   "items": [
+    "A capable second-in-command exists and has been visibly operating for at least 12 months",
+    "Key client relationships are managed by team members, not exclusively by the founder",
+    "The founder has stepped back from day-to-day operations in at least one meaningful area",
+    "The business ran for at least 30 consecutive days without the founder's daily involvement in the past 12 months",
+    "Client transition briefs exist for the top ten customers",
+    "The founder can articulate, specifically, which revenue would survive their departure and which would not"
+   ],
+   "timeline": "12–18 months",
+   "valuation_impact": "very high"
+  },
+  {
+   "dimension": "Financial Clarity",
+   "items": [
+    "Three years of complete, consistent financial statements are available (P&L, balance sheet, cash flow)",
+    "Personal expenses run through the business are identified and documented for normalization",
+    "A defensible add-back schedule is prepared showing normalized EBITDA or SDE",
+    "Revenue and expense categorization is consistent year over year",
+    "One-time or non-recurring items are clearly identified and explained",
+    "A CPA or accountant has reviewed the financials within the past 12 months"
+   ],
+   "timeline": "30–90 days",
+   "valuation_impact": "moderate"
+  },
+  {
+   "dimension": "Competitive Position",
+   "items": [
+    "The business has at least one defensible moat: a reason a competitor cannot easily replicate it",
+    "Key customer relationships are not exclusively personal to the founder",
+    "Any licenses, certifications, or regulatory approvals are current and transferable",
+    "Proprietary systems, processes, or IP are documented and owned by the company, not the founder personally",
+    "The business can articulate its competitive position in one clear sentence",
+    "There is a clear answer to what happens to competitive position under AI disruption in the next three years"
+   ],
+   "timeline": "varies",
+   "valuation_impact": "high"
+  },
+  {
+   "dimension": "Operational Documentation",
+   "items": [
+    "Core business processes are documented in SOPs that someone could follow without institutional knowledge",
+    "Employee agreements include non-compete and non-solicitation provisions where appropriate",
+    "Key vendor and supplier contracts are organized, indexed, and reviewed for change-of-control clauses",
+    "Facility leases are reviewed for assignment provisions and remaining term",
+    "Any pending legal issues, disputes, or contingent liabilities are identified and documented",
+    "The management team structure is documented and each role's responsibilities are defined"
+   ],
+   "timeline": "60–90 days",
+   "valuation_impact": "moderate"
+  }
+ ]
+}
