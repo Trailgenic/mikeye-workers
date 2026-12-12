@@ -1,3 +1,4 @@
+import { LIBRARY_PROMPTS, EXIT_PROMPTS, promptList, getPrompt } from "./lib/prompts.js";
 import { libraryGuide } from "./lib/library-guide.js";
 import { findTool } from "./lib/find-tool.js";
 import { emptyResponse, jsonResponse, textResponse } from "./lib/http.js";
@@ -182,8 +183,8 @@ function jsonRpcError(id, code, message) {
   return jsonResponse({ jsonrpc: "2.0", id: id ?? null, error: { code, message } }, { headers: { "Cache-Control": "no-cache" } });
 }
 
-const MAIN_MCP = { tools: TOOLS, handlers: TOOL_HANDLERS, serverInfo: () => ({ name: ENTITY.name, version: BUILD.version }) };
-const EXIT_MCP = { tools: EXIT_TOOLS, handlers: EXIT_TOOL_HANDLERS, serverInfo: () => ({ name: EXIT_SERVER.name, version: BUILD.version }) };
+const MAIN_MCP = { tools: TOOLS, handlers: TOOL_HANDLERS, prompts: LIBRARY_PROMPTS, serverInfo: () => ({ name: ENTITY.name, version: BUILD.version }) };
+const EXIT_MCP = { tools: EXIT_TOOLS, handlers: EXIT_TOOL_HANDLERS, prompts: EXIT_PROMPTS, serverInfo: () => ({ name: EXIT_SERVER.name, version: BUILD.version }) };
 
 async function handleMcp(request, server = MAIN_MCP) {
   if (request.method !== "POST") {
@@ -202,7 +203,7 @@ async function handleMcp(request, server = MAIN_MCP) {
   if (method === "initialize") {
     return jsonRpcResponse(id, {
       protocolVersion: params?.protocolVersion || "2025-06-18",
-      capabilities: { tools: {} },
+      capabilities: { tools: {}, prompts: {} },
       serverInfo: server.serverInfo()
     });
   }
@@ -219,6 +220,14 @@ async function handleMcp(request, server = MAIN_MCP) {
         annotations: READ_ONLY_ANNOTATIONS
       }))
     });
+  }
+  if (method === "prompts/list") {
+    return jsonRpcResponse(id, { prompts: promptList(server.prompts) });
+  }
+  if (method === "prompts/get") {
+    const result = getPrompt(server.prompts, params?.name, params?.arguments || {});
+    if (result.error) return jsonRpcError(id, -32602, result.error);
+    return jsonRpcResponse(id, result);
   }
   if (method === "tools/call") {
     const handler = server.handlers[params?.name];
