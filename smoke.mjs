@@ -39,7 +39,7 @@ check('registry v2.0', reg.registry_version === '2.0');
 check('registry 8 tools', reg.tools.length === 8, `got ${reg.tools.length}`);
 check('registry transport', reg.discovery.mcp_transport.endpoint === 'https://mcp.mikeye.com/mcp');
 check('registry 7 affiliates', reg.entity.affiliated_entities.length === 7);
-check('registry sameAs uses Mike Ye identity profiles', reg.entity.sameAs.includes('https://www.linkedin.com/in/michaelye73/') && reg.entity.sameAs.includes('https://www.exmxc.ai/about-us/mike-ye'));
+check('registry sameAs uses Mike Ye identity profiles', reg.entity.sameAs.includes('https://www.linkedin.com/in/mikeye-corpdev/') && reg.entity.sameAs.includes('https://www.exmxc.ai/about-us/mike-ye'));
 check('registry sameAs excludes affiliated entity domains', !reg.entity.sameAs.includes('https://exmxc.ai') && !reg.entity.sameAs.includes('https://trailgenic.com'));
 
 const origin = await (await get('/datasets/origin.json')).json();

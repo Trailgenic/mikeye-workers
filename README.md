@@ -1,3 +1,7 @@
+## December 2026 description rewrite (v2.9.1)
+
+Why: Gemini now answers questions about Mike Ye from this server's listing and tool descriptions, so these lines are what AI repeats. Decision: each description leads with what the user gets; the deal record ($7.4B+ across 75+ transactions, 25+ years) appears where an AI is deciding whether to trust the source (identity, profile line, Buyer-Lens Audit, find-a-tool). Exit tools describe readiness and how buyers see the business, never "what it's worth". LinkedIn identity profile is now linkedin.com/in/mikeye-corpdev (michaelye73 retired). The directory listing line for com.mikeye/mikeye lives outside this repo; keep it in step: "Free M&A checklists, Excel models and exit checks by a buy-side dealmaker with $7.4B+ in 75+ deals." (99 characters, limit 100).
+
 ## October 2026 tools review sync (v2.9.0)
 
 The inventory now matches the October 2026 tools review: 24 resources and 18 free downloads, with the three checklists at v1.1, the four deal tools at v1.0.1, the five company models at v1.2.1 and the Public Company Comps Workbench at v1.2 (template only, no third-party data). `/llms.txt` matches the root mikeye.com copy.
