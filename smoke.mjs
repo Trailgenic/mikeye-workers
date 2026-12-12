@@ -117,6 +117,7 @@ check('ping', !!ping.result);
 
 const list = await (await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' })).json();
 check('tools/list 19', list.result?.tools?.length === 19, `got ${list.result?.tools?.length}`);
+check('every library tool marked read-only', list.result?.tools?.every((t) => t.annotations?.readOnlyHint === true && t.annotations?.openWorldHint === false));
 check('tools have inputSchema', list.result.tools.every(t => t.inputSchema?.type === 'object'));
 
 for (const [name, args] of [['my.origin.getIdentity', {}], ['my.strategy.getDoctrine', {}], ['my.frames.get', { category: 'timing' }], ['my.exit.getFramework', {}], ['my.exit.runDiagnostic', {}], ['my.dataset.get', { name: 'glossary' }]]) {
@@ -200,6 +201,7 @@ check('REST mirror for content tools', restDd.returned_items === 3);
 // Exit Desk server
 const exitList = await (await worker.fetch(new Request(base + '/exit/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 60, method: 'tools/list' }) }))).json();
 check('exit server lists 7 tools', exitList.result?.tools?.length === 7);
+check('every Exit Desk tool marked read-only', exitList.result?.tools?.every((t) => t.annotations?.readOnlyHint === true));
 const exitInit = await (await worker.fetch(new Request(base + '/exit/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 61, method: 'initialize', params: {} }) }))).json();
 check('exit server identifies as Exit Desk', exitInit.result?.serverInfo?.name === 'Exit Desk');
 const qs = await call('/exit/mcp', 'exit.readinessScore');
