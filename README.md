@@ -125,3 +125,12 @@ Adds the Public Company Comps Workbench to Industry comps, with a blank four-tab
 ## Read-only tool hints (v3.2.1, Dec 12, 2026)
 
 Every tool on both servers (`/mcp` and `/exit/mcp`) now returns `annotations` in `tools/list`: read-only, not destructive, same answer for the same input, and no outside calls. AI apps such as Claude use these hints to run a tool without asking the user's permission first. The tools only read bundled library data, so the hints are true. If a future tool writes, sends or calls an outside service, it must not use `READ_ONLY_ANNOTATIONS` in `worker.js`. `smoke.mjs` checks the hints on both servers.
+
+## Ready-made workflows (MCP prompts, v3.3.0, Dec 12, 2026)
+
+Both servers now offer prompts (`prompts/list`, `prompts/get`) defined in `lib/prompts.js`. AI apps show them as one-click actions; each tells the assistant which tools to call, in what order, and what the finished answer must contain.
+
+- M&A Library (`/mcp`): due-diligence-plan, value-a-business, integration-100-day-plan, ic-memo, precedent-transactions, screen-acquisition-targets.
+- Exit Desk (`/exit/mcp`): sell-my-business, what-is-my-business-worth, prepare-for-due-diligence.
+
+Rules: a prompt may only name tools on its own server, and the filter values it suggests must match the tool's allowed values (`smoke.mjs` checks the first). Prompts are public text: no internal workflow, data source or vendor names.

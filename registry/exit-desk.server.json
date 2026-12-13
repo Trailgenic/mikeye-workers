@@ -3,8 +3,17 @@
   "name": "com.mikeye/exit-desk",
   "title": "Exit Desk: Sell My Business",
   "description": "Sell my business: free exit readiness score, business valuation calculator and sale prep for owners.",
-  "version": "3.0.0",
+  "version": "3.3.0",
   "websiteUrl": "https://www.mikeye.com/exit",
+  "icons": [
+    {
+      "src": "https://www.mikeye.com/assets/webflow/6949e5995ca9fcebdc5e9c9e_android-chrome-512x512.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

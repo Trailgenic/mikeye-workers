@@ -3,8 +3,17 @@
   "name": "com.mikeye/mikeye",
   "title": "Mike Ye M&A Library",
   "description": "Free M&A checklists, Excel models and exit checks by a buy-side dealmaker with $7.4B+ in 75+ deals.",
-  "version": "3.0.0",
+  "version": "3.3.0",
   "websiteUrl": "https://www.mikeye.com",
+  "icons": [
+    {
+      "src": "https://www.mikeye.com/assets/webflow/6949e5995ca9fcebdc5e9c9e_android-chrome-512x512.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

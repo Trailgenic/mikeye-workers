@@ -232,5 +232,29 @@ const prec = await call('/mcp', 'my.valuation.precedentTransactions');
 check('precedent transactions tool returns method, 8 factors and downloads', prec?.steps?.length === 8 && prec.scoring_factors.length === 8 && Math.abs(prec.scoring_factors.reduce((a, f) => a + f.weight, 0) - 1) < 1e-9 && /Screen-v1\.0\.xlsx$/.test(prec.downloads.excel_screen));
 const precFind = await (await get('/library/find.json?need=precedent%20transactions')).json();
 check('findTool: precedent transactions returns the playbook', precFind.results?.[0]?.id === 'precedent-transactions-playbook');
+
+// Ready-made workflows (MCP prompts)
+const { LIBRARY_PROMPTS, EXIT_PROMPTS } = await import('./lib/prompts.js');
+const { TOOLS: ALL_LIB_TOOLS, EXIT_TOOLS: ALL_EXIT_TOOLS } = await import('./lib/registry.js');
+const rpcAt = async (path, body) => (await worker.fetch(new Request(base + path, { method: 'POST', body: JSON.stringify(body) }))).json();
+for (const [path, prompts, tools, n] of [['/mcp', LIBRARY_PROMPTS, ALL_LIB_TOOLS, 6], ['/exit/mcp', EXIT_PROMPTS, ALL_EXIT_TOOLS, 3]]) {
+  const init = await rpcAt(path, { jsonrpc: '2.0', id: 70, method: 'initialize', params: {} });
+  check(`${path} advertises prompts`, !!init.result?.capabilities?.prompts);
+  const pl = await rpcAt(path, { jsonrpc: '2.0', id: 71, method: 'prompts/list' });
+  check(`${path} lists ${n} prompts`, pl.result?.prompts?.length === n, `got ${pl.result?.prompts?.length}`);
+  const ids = new Set(tools.map((t) => t.id));
+  for (const p of prompts) {
+    check(`prompt ${p.name} names only tools on its server`, p.tools.every((t) => ids.has(t)) && p.tools.every((t) => p.build({}).includes(t)));
+    const full = Object.fromEntries(p.arguments.map((a) => [a.name, 'test value']));
+    const got = await rpcAt(path, { jsonrpc: '2.0', id: 72, method: 'prompts/get', params: { name: p.name, arguments: full } });
+    check(`prompts/get ${p.name}`, got.result?.messages?.[0]?.content?.text?.includes('test value'));
+    if (p.arguments.some((a) => a.required)) {
+      const bad = await rpcAt(path, { jsonrpc: '2.0', id: 73, method: 'prompts/get', params: { name: p.name, arguments: {} } });
+      check(`prompts/get ${p.name} rejects missing required arguments`, bad.error?.code === -32602);
+    }
+  }
+}
+const unknownPrompt = await rpcAt('/mcp', { jsonrpc: '2.0', id: 74, method: 'prompts/get', params: { name: 'nope' } });
+check('unknown prompt rejected', unknownPrompt.error?.code === -32602);
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
