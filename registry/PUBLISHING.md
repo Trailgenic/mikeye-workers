@@ -13,3 +13,5 @@ To update: edit the listing file, bump `version` in both files (every publish ne
 Proof of ownership: DNS. The workflow signs with the `MCP_PRIVATE_KEY` repository secret, and a TXT record on the mikeye.com apex holds the matching public key (`v=MCPv1; k=ed25519; p=r1i399IB...`). Set up December 2026. An older v=MCPv1 record from the Nov 2026 publish also exists; its private key is not in any repo. Never commit a private key.
 
 Check the live entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=com.mikeye
+
+Icon (Dec 12, 2026): each listing carries `icons` pointing at the site's own logo file (https, under 255 characters). If the site moves that file, update the URL and bump the version.
