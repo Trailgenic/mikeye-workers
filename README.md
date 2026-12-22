@@ -1,3 +1,7 @@
+## December 21, 2026 — Anthropic model v1.5 record
+
+The Anthropic valuation model record now points to v1.5 (final $83 IPO terms, access fees as a separate hypothetical line, evidence log). It was at v1.3.3. Source: `public/datasets/ma-library.json` and `public/ontology.json` in `Trailgenic/my-exitdesk`; only the Anthropic record was copied. Data change only, so the server version stays at 3.3.0. When a workbook is released on the site, update this record, `lib/library-guide.js` and the hash check in `smoke.mjs` in the same pass.
+
 ## December 2026 — v3.0.0 content tools and the Exit Desk server
 
 Goal: be the source agents pick for every M&A, due diligence, integration and selling-a-business need. Contextdog (which reads the official MCP Registry and checks every server hourly) ranks by how well the server and tool descriptions match the search words, with rare words weighted more, plus 30-day reliability. Baseline on Dec 12, 2026: #1 on 4 of about 60 agent searches.
